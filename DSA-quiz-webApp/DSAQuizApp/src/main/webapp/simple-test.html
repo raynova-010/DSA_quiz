@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Radio Test</title>
+</head>
+<body>
+    <h2>Simple Radio Button Test</h2>
+    <form id="testForm">
+        <p>Question 1: What is 1+1?</p>
+        <input type="radio" name="question_0" value="a" id="q0a"> <label for="q0a">A) 1</label><br>
+        <input type="radio" name="question_0" value="b" id="q0b"> <label for="q0b">B) 2</label><br>
+        <input type="radio" name="question_0" value="c" id="q0c"> <label for="q0c">C) 3</label><br>
+        
+        <p>Question 2: What is 2+2?</p>
+        <input type="radio" name="question_1" value="a" id="q1a"> <label for="q1a">A) 3</label><br>
+        <input type="radio" name="question_1" value="b" id="q1b"> <label for="q1b">B) 4</label><br>
+        <input type="radio" name="question_1" value="c" id="q1c"> <label for="q1c">C) 5</label><br>
+        
+        <br>
+        <button type="button" onclick="checkForm()">Check Answers</button>
+        <button type="submit">Submit</button>
+    </form>
+    
+    <div id="result"></div>
+    
+    <script>
+        function checkForm() {
+            const totalQuestions = 2;
+            let answered = 0;
+            let results = [];
+            
+            for (let i = 0; i < totalQuestions; i++) {
+                const checkedInput = document.querySelector(`input[name="question_${i}"]:checked`);
+                if (checkedInput) {
+                    answered++;
+                    results.push(`Question ${i+1}: ${checkedInput.value}`);
+                } else {
+                    results.push(`Question ${i+1}: NOT ANSWERED`);
+                }
+            }
+            
+            document.getElementById('result').innerHTML = 
+                `<h3>Results:</h3>
+                <p>Answered: ${answered} out of ${totalQuestions}</p>
+                <p>${results.join('<br>')}</p>`;
+        }
+        
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const totalQuestions = 2;
+            let answered = 0;
+            
+            for (let i = 0; i < totalQuestions; i++) {
+                const checkedInput = document.querySelector(`input[name="question_${i}"]:checked`);
+                if (checkedInput) {
+                    answered++;
+                }
+            }
+            
+            if (answered < totalQuestions) {
+                alert(`Please answer all questions. You have answered ${answered} out of ${totalQuestions} questions.`);
+            } else {
+                alert('All questions answered! Form would submit now.');
+            }
+        });
+    </script>
+</body>
+</html>

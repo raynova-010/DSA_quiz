@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Quiz Form - DSA Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .debug-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+        .debug-info {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="debug-container">
+        <h2>Quiz Form Debug Test</h2>
+        <p>This page tests the quiz form functionality without backend processing.</p>
+        
+        <form id="debugForm" onsubmit="return false;">
+            <div class="question-card">
+                <div class="question-text">
+                    1. Test Question: What is 2 + 2?
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" id="q0_a" name="question_0" value="a">
+                        <label for="q0_a">A) 3</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q0_b" name="question_0" value="b">
+                        <label for="q0_b">B) 4</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q0_c" name="question_0" value="c">
+                        <label for="q0_c">C) 5</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q0_d" name="question_0" value="d">
+                        <label for="q0_d">D) 6</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question-card">
+                <div class="question-text">
+                    2. Test Question: What is 3 + 3?
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" id="q1_a" name="question_1" value="a">
+                        <label for="q1_a">A) 5</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q1_b" name="question_1" value="b">
+                        <label for="q1_b">B) 6</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q1_c" name="question_1" value="c">
+                        <label for="q1_c">C) 7</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="q1_d" name="question_1" value="d">
+                        <label for="q1_d">D) 8</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button type="button" onclick="checkProgress()" class="btn" style="width: auto; padding: 0.75rem 2rem; background: #ffc107; color: #333;">
+                    Check Progress
+                </button>
+                <button type="button" onclick="testSubmit()" class="btn" style="width: auto; padding: 1rem 3rem;">
+                    Test Submit
+                </button>
+            </div>
+        </form>
+        
+        <div id="debugInfo" class="debug-info">
+            Debug info will appear here...
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const totalQuestions = 2;
+            
+            // Add event listeners to all radio buttons for styling
+            const radioButtons = document.querySelectorAll('input[type="radio"]');
+            radioButtons.forEach(function(radio) {
+                radio.addEventListener('change', function() {
+                    // Remove selected styling from all options in this question group
+                    const questionName = this.name;
+                    const allOptionsInGroup = document.querySelectorAll(`input[name="${questionName}"]`);
+                    
+                    allOptionsInGroup.forEach(function(input) {
+                        const optionDiv = input.closest('.option');
+                        const label = input.nextElementSibling;
+                        
+                        optionDiv.classList.remove('selected');
+                        label.style.fontWeight = 'normal';
+                        label.style.color = '#333';
+                    });
+                    
+                    // Add selected styling to the chosen option
+                    const selectedOptionDiv = this.closest('.option');
+                    const selectedLabel = this.nextElementSibling;
+                    
+                    selectedOptionDiv.classList.add('selected');
+                    selectedLabel.style.fontWeight = '600';
+                    selectedLabel.style.color = '#667eea';
+                    
+                    updateDebugInfo();
+                });
+            });
+            
+            updateDebugInfo();
+        });
+        
+        function updateDebugInfo() {
+            const totalQuestions = 2;
+            let answered = 0;
+            let selections = {};
+            
+            for (let i = 0; i < totalQuestions; i++) {
+                const checkedInput = document.querySelector(`input[name="question_${i}"]:checked`);
+                if (checkedInput) {
+                    answered++;
+                    selections[`question_${i}`] = checkedInput.value;
+                } else {
+                    selections[`question_${i}`] = 'not answered';
+                }
+            }
+            
+            const debugInfo = document.getElementById('debugInfo');
+            debugInfo.innerHTML = `
+                <strong>Debug Information:</strong><br>
+                Total Questions: ${totalQuestions}<br>
+                Answered: ${answered}<br>
+                Selections: ${JSON.stringify(selections, null, 2)}<br>
+                Form Valid: ${answered === totalQuestions ? 'YES' : 'NO'}
+            `;
+        }
+        
+        function checkProgress() {
+            const totalQuestions = 2;
+            let answered = 0;
+            let unansweredQuestions = [];
+            
+            for (let i = 0; i < totalQuestions; i++) {
+                const checkedInput = document.querySelector(`input[name="question_${i}"]:checked`);
+                if (checkedInput) {
+                    answered++;
+                } else {
+                    unansweredQuestions.push(i + 1);
+                }
+            }
+            
+            if (answered === totalQuestions) {
+                alert(`Great! You have answered all ${totalQuestions} questions.`);
+            } else {
+                alert(`You have answered ${answered} out of ${totalQuestions} questions.\nPlease answer questions: ${unansweredQuestions.join(', ')}`);
+            }
+        }
+        
+        function testSubmit() {
+            const totalQuestions = 2;
+            let answered = 0;
+            let unansweredQuestions = [];
+            
+            for (let i = 0; i < totalQuestions; i++) {
+                const checkedInput = document.querySelector(`input[name="question_${i}"]:checked`);
+                if (checkedInput) {
+                    answered++;
+                } else {
+                    unansweredQuestions.push(i + 1);
+                }
+            }
+            
+            if (answered < totalQuestions) {
+                alert(`Please answer all questions. You have answered ${answered} out of ${totalQuestions} questions.\nUnanswered questions: ${unansweredQuestions.join(', ')}`);
+                return false;
+            }
+            
+            alert('All questions answered! This would submit the quiz in the real form.');
+            return true;
+        }
+    </script>
+</body>
+</html>

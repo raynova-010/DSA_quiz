@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio Button Test - DSA Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .test-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h2>Radio Button Test</h2>
+        <p>Click on the options below to test if radio button selection is working:</p>
+        
+        <form>
+            <div class="question-card">
+                <div class="question-text">
+                    Test Question: What is 2 + 2?
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" id="test_a" name="test_question" value="a">
+                        <label for="test_a">A) 3</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="test_b" name="test_question" value="b">
+                        <label for="test_b">B) 4</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="test_c" name="test_question" value="c">
+                        <label for="test_c">C) 5</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" id="test_d" name="test_question" value="d">
+                        <label for="test_d">D) 6</label>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="button" onclick="checkSelection()" style="margin-top: 1rem; padding: 0.5rem 1rem;">
+                Check Selected Value
+            </button>
+            <div id="result" style="margin-top: 1rem; font-weight: bold;"></div>
+        </form>
+    </div>
+    
+    <script>
+        // Add event listeners to radio buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            const radioButtons = document.querySelectorAll('input[type="radio"]');
+            radioButtons.forEach(function(radio) {
+                radio.addEventListener('change', function() {
+                    // Remove selected styling from all options in this question group
+                    const questionName = this.name;
+                    const allOptionsInGroup = document.querySelectorAll(`input[name="${questionName}"]`);
+                    
+                    allOptionsInGroup.forEach(function(input) {
+                        const optionDiv = input.closest('.option');
+                        const label = input.nextElementSibling;
+                        
+                        optionDiv.classList.remove('selected');
+                        label.style.fontWeight = 'normal';
+                        label.style.color = '#333';
+                    });
+                    
+                    // Add selected styling to the chosen option
+                    const selectedOptionDiv = this.closest('.option');
+                    const selectedLabel = this.nextElementSibling;
+                    
+                    selectedOptionDiv.classList.add('selected');
+                    selectedLabel.style.fontWeight = '600';
+                    selectedLabel.style.color = '#667eea';
+                });
+            });
+        });
+        
+        function checkSelection() {
+            const selected = document.querySelector('input[name="test_question"]:checked');
+            const resultDiv = document.getElementById('result');
+            
+            if (selected) {
+                resultDiv.innerHTML = `Selected: ${selected.value} - ${selected.nextElementSibling.textContent}`;
+                resultDiv.style.color = 'green';
+            } else {
+                resultDiv.innerHTML = 'No option selected';
+                resultDiv.style.color = 'red';
+            }
+        }
+    </script>
+</body>
+</html>
